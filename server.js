@@ -1,0 +1,1 @@
+const http=require('http');const s=http.createServer((req,res)=>{let b='';req.on('data',c=>b+=c);req.on('end',()=>{res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({service:'saher-backend',status:'running',method:req.method,path:req.url,body:b,time:new Date().toISOString()}))})});s.listen(process.env.PORT||3000);
